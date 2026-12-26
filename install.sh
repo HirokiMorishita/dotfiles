@@ -59,12 +59,12 @@ install() {
     curl https://mise.run | sh
     eval "$(~/.local/bin/mise activate bash)"
   fi
-  mise install -y gh
-  mise use gh
+  mise install -y --locked github:cli/cli
+  mise use github:cli/cli
   if [ "$(gh auth status -a --json hosts --jq '.hosts."github.com"[0].active')" != "true" ]; then
     gh auth login
   fi
-  mise install -y
+  mise install -y --locked
 }
 
 if [ -n "${REMOTE_CONTAINERS:-}" ] ; then

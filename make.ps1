@@ -20,7 +20,6 @@ git submodule update --init
 
 winget install -e --id Microsoft.WindowsTerminal --version 1.24.11321.0
 winget install -e --id DevToys-app.DevToys --version 2.0-preview.9
-winget install -e --id AutoHotkey.AutoHotkey --version 2.0.26
 winget install -e --id Obsidian.Obsidian --version 1.10.6
 winget install -e --id Microsoft.PowerShell --version  7.5.5.0
 winget install -e --id Microsoft.Sysinternals.Ctrl2Cap --version 3.0

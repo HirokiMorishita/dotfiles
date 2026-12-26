@@ -90,7 +90,7 @@
   "editor.fontSize": 16,
   "files.exclude": {
     "**/.DS_Store": false,
-    "**/.git": false,
+    "**/.git": true,
     "**/.hg": false,
     "**/.svn": false,
     "**/Thumbs.db": false

@@ -27,19 +27,16 @@
         "Ubuntu-26.04"
       ]
     },
-    "PowerShell": {
-      "source": "PowerShell",
+    "PowerShell 7": {
+      "path": "${env:ProgramFiles}\\PowerShell\\7\\pwsh.exe",
       "icon": "terminal-powershell"
     },
-    "Command Prompt": {
-      "path": [
-        "${env:windir}\\Sysnative\\cmd.exe",
-        "${env:windir}\\System32\\cmd.exe"
-      ],
-      "args": [],
-      "icon": "terminal-cmd"
-    }
+    "PowerShell": null,
+    "Windows PowerShell": null,
+    "Command Prompt": null,
+    "Git Bash": null
   },
+  "terminal.integrated.useWslProfiles": false,
   "terminal.integrated.defaultProfile.windows": "Ubuntu 26.04",
   "terminal.integrated.fontFamily": "Cascadia Code",
   "editor.wordSeparators": "`~!@#$%^&*()-=+[{]}\\|;:'\",.<>/?",

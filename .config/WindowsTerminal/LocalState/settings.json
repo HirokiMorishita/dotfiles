@@ -46,6 +46,9 @@
     "alwaysShowTabs": true,
     "copyOnSelect": true,
     "defaultProfile": "{26d47a3b-caf0-59d4-bb51-9878113a5d15}",
+    "disabledProfileSources": [
+        "Windows.Terminal.PowershellCore"
+    ],
     "initialCols": 120,
     "initialRows": 30,
     "keybindings": [
@@ -118,19 +121,20 @@
         },
         "list": [
             {
+                "commandline": "\"%ProgramFiles%\\PowerShell\\7\\pwsh.exe\"",
                 "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
                 "hidden": false,
-                "name": "PowerShell",
-                "source": "Windows.Terminal.PowershellCore"
+                "icon": "ms-appx:///ProfileIcons/pwsh.png",
+                "name": "PowerShell 7"
             },
             {
                 "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-                "hidden": false,
+                "hidden": true,
                 "name": "Windows PowerShell"
             },
             {
                 "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
-                "hidden": false,
+                "hidden": true,
                 "name": "Command Prompt"
             },
             {
@@ -139,12 +143,6 @@
                 "hidden": false,
                 "name": "Ubuntu-26.04",
                 "source": "Microsoft.WSL"
-            },
-            {
-                "guid": "{5fb123f1-af88-5b5c-8953-d14a8def1978}",
-                "hidden": false,
-                "name": "PowerShell 7",
-                "source": "Windows.Terminal.PowershellCore"
             }
         ]
     },

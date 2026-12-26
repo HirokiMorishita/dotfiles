@@ -18,14 +18,11 @@ Set-Location $DOTFILES
 git config --global core.autoCRLF false
 git submodule update --init
 
-winget install -e --id Microsoft.WindowsTerminal --version 1.24.11321.0
-winget install -e --id DevToys-app.DevToys --version 2.0-preview.9
-winget install -e --id Obsidian.Obsidian --version 1.10.6
-winget install -e --id Microsoft.PowerShell --version  7.5.5.0
-winget install -e --id Microsoft.PowerToys --version 0.100.0 --source winget
-winget install -e --id jdx.mise --version 2025.11.9
-winget install -e --id NickeManarin.ScreenToGif --version 2.42.1
-echo 'mise activate pwsh | Out-String | Invoke-Expression' >> $HOME\Documents\PowerShell\Profile.ps1
+winget install -e --id Microsoft.WindowsTerminal --version 1.25.3551.0 --exact --source winget
+winget install -e --id Microsoft.PowerShell --version 7.6.6.0 --exact --source winget
+winget install -e --id Microsoft.PowerToys --version 0.103.3551 --exact --source winget
+winget install -e --id DevToys-app.DevToys --version 2.0-preview.9 --exact --source winget
+winget install -e --id Obsidian.Obsidian --version 1.16.2 --exact --source winget
 
 # profile
 $PSUSERHOME = $profile -replace "^(.*)\\.*$", "`$1" -replace "^(.*)\\.*$", "`$1"

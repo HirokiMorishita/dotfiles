@@ -24,6 +24,7 @@ winget install -e --id Microsoft.PowerToys --version 0.103.3551 --exact --source
 winget install -e --id DevToys-app.DevToys --version 2.0-preview.9 --exact --source winget
 winget install -e --id Obsidian.Obsidian --version 1.16.2 --exact --source winget
 winget install -e --id Docker.sbx --version 0.57.0 --exact --source winget
+winget install -e --id GitHub.cli --version 2.108.0 --exact --source winget
 
 # profile
 $PSUSERHOME = $profile -replace "^(.*)\\.*$", "`$1" -replace "^(.*)\\.*$", "`$1"

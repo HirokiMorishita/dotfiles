@@ -57,20 +57,38 @@ cd ~/.dotfiles
 
 ### Docker Sandboxes の設定
 ```powershell
+sbx login
+sbx secret set openai --oauth
+gh auth login
+gh auth token | sbx secret set mcp:github:token
+sbx mcp add github `
+  --url https://api.githubcopilot.com/mcp/ `
+  --header 'Authorization: Bearer ${token}' `
+  --header 'X-MCP-Readonly: true' `
+  --header 'X-MCP-Toolsets: repos,pull_requests,issues'
+
 sbx create --name "dotfiles" `
   --skills off `
   --static-mcp none `
-  --kit sbx/claude-mixin `
   --kit sbx/codex-mixin `
-  shell
+  --kit sbx/git-ssh-sign `
+  shell .
+sbx mcp load github --sandbox dotfiles
 
 sbx setup ssh
-sbx secret set openai --oauth
+
+sbx run --name dotfiles
 ```
 
 ### Orca の設定
 設定 の SSH ホストに追加する
 ラベル: dotfiles
 ホスト: dotfiles.sbx
-ユーザー名: _default_user_ 
+ユーザー名: _default_user_
 ポート: 22
+
+一般の コマンドラインからCLIを使えるようにしておく。
+SSHの設定が削除できない現象が起きたら、CLIで設定を削除する
+```powershell
+orca environment forget --environment dotfiles --yes --json
+```

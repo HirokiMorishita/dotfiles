@@ -20,9 +20,6 @@ if (type starship > /dev/null 2>&1); then
 fi
 
 DOTFILES="$HOME/.dotfiles"
-export FORGIT_FZF_DEFAULT_OPTS="--bind='alt-i:preview-up,alt-u:preview-down'"
-export FORGIT_LOG_FZF_OPTS="--bind='ctrl-y:execute-silent(echo -n {2} | xclip -selection clipboard)'"
-source "$DOTFILES/forgit/forgit.plugin.sh"
 
 # Alias definitions.
 if [ -f ~/.bash_aliases ]; then

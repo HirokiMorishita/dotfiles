@@ -16,7 +16,6 @@ alias gf='git fetch'
 alias gm='git commit'
 alias gmm='git commit -m'
 alias gma='git commit --amend'
-# ga, gd, or etc from forgit
 
 alias spr='fuzzy_start_github_pr_review'
 alias fpr='finish_github_pr_review'

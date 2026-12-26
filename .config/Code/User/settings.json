@@ -96,4 +96,8 @@
     "**/Thumbs.db": false
   },
   "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "chat.agent.enabled": false,
+  "chat.extensionUnification.enabled": false,
+  "chat.disableAIFeatures": true,
+  "terraform.languageServer.enable": true,
 }

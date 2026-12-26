@@ -72,44 +72,25 @@ open() {
 }
 
 fuzzy_start_github_pr_review() {
-  local default_repository
-  local selected_pr_number
-  default_repository=${1:-"origin"}
-  selected_pr_number=$(gh pr list | fzf | awk '{print $1}')
-  if [ -n "$selected_pr_number" ] ; then
-    local params
-    params=$(gh pr list -q ".[] | if .number == $selected_pr_number then .baseRefName,.number else empty end" --json number,baseRefName)
-    start_github_pr_review $default_repository ${params[0]} ${params[1]}
-  fi
+  local number base
+  number=$(gh pr list | fzf | awk '{print $1}')
+  [ -n "$number" ] || return 0
+  base=$(gh pr view "$number" --json baseRefName --jq .baseRefName) || return 1
+  start_github_pr_review "${1:-origin}" "$base" "$number"
 }
 
-start_github_pr_review () {
-    REPOSITORY=${1}
-    BASE_BRANCH=${2}
-    PULL_REQUEST_ID=${3}
+start_github_pr_review() {
+  local remote=$1 base=$2 number=$3 ancestor
+  [ -z "$(git status --porcelain)" ] || { echo "Working tree is not clean." >&2; return 1; }
 
-    REPO_NAME=$(basename $(git remote get-url origin) .git)
-    REVIEW_DIR="../${REPO_NAME}-pr-review-${PULL_REQUEST_ID}"
-
-    echo "Starting review."
-
-    git fetch $REPOSITORY $BASE_BRANCH:review/base
-
-    git worktree remove "$REVIEW_DIR" --force 2>/dev/null
-    git worktree add "$REVIEW_DIR" review/base
-
-    cd "$REVIEW_DIR"
-
-    git fetch $REPOSITORY pull/${PULL_REQUEST_ID}/head:review/remote
-
-    git merge --squash review/remote
-    git submodule update --init
-    git reset
+  git fetch "$remote" "refs/heads/$base" "+refs/pull/$number/head:refs/pr-review/head" || return 1
+  ancestor=$(git merge-base FETCH_HEAD refs/pr-review/head) || return 1
+  git switch --detach refs/pr-review/head && git reset -N "$ancestor"
 }
 
-finish_github_pr_review () {
-  CURRENT_DIR=$(basename $PWD)
-  REPO_NAME=$(basename $(git remote get-url origin) .git)
-  cd ../${REPO_NAME}
-  git worktree remove $CURRENT_DIR
+finish_github_pr_review() {
+  local default_branch
+  [ -z "$(git branch --show-current)" ] || return 1
+  default_branch=$(git symbolic-ref --short "refs/remotes/${1:-origin}/HEAD") || return 1
+  git switch --discard-changes "${default_branch#*/}"
 }

@@ -50,3 +50,27 @@ cd ~/.dotfiles
 ## 参考にしたURL
 - https://qiita.com/kentac55/items/733bdc21e66b44904332
 - https://qiita.com/draganmaistir/items/36bd90fa6c5a93736c70
+
+# develop
+
+## Orca と Docker Sandboxes を使ったAIコーディング
+
+### Docker Sandboxes の設定
+```powershell
+sbx create --name "dotfiles" `
+  --skills off `
+  --static-mcp none `
+  --kit sbx/claude-mixin `
+  --kit sbx/codex-mixin `
+  shell
+
+sbx setup ssh
+sbx secret set openai --oauth
+```
+
+### Orca の設定
+設定 の SSH ホストに追加する
+ラベル: dotfiles
+ホスト: dotfiles.sbx
+ユーザー名: _default_user_ 
+ポート: 22

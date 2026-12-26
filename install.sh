@@ -26,8 +26,6 @@ settings() {
 }
 
 settings_devcontainer() {
-  git submodule update --init
-
   mkdir -p $HOME/.config/mise/
   ln -sf $DOTFILES/mise.toml $HOME/.config/mise/config.toml
   ln -sf $XDG_CONFIG_BASE/starship.toml $XDG_CONFIG_HOME/starship.toml
@@ -58,11 +56,6 @@ install() {
     echo "install mise"
     curl https://mise.run | sh
     eval "$(~/.local/bin/mise activate bash)"
-  fi
-  mise install -y --locked github:cli/cli
-  mise use github:cli/cli
-  if [ "$(gh auth status -a --json hosts --jq '.hosts."github.com"[0].active')" != "true" ]; then
-    gh auth login
   fi
   mise install -y --locked
 }

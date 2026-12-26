@@ -13,7 +13,6 @@ winget install --id Git.Git -e --source winget
 git -C $HOME clone git@github.com:HirokiMorishita/dotfiles.git .dotfiles
 powershell -ExecutionPolicy Unrestricted ./make.ps1
 ```
-ctrl2capの反映には再起動が必要
 ### wsl
 ```
 WIN_HOME=$(powershell.exe -NoProfile -Command '$env:USERPROFILE' | tr -d '\r')

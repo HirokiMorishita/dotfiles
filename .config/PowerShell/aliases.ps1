@@ -6,3 +6,4 @@ function fuzzy_ghq_cd_command {
 }
 
 Set-Alias -Name fgcd -Value fuzzy_ghq_cd_command
+Set-Alias -Name orca-sbx -Value (Join-Path $PSScriptRoot '../../orca-sbx.ps1')

@@ -56,36 +56,47 @@ cd ~/.dotfiles
 ## Orca と Docker Sandboxes を使ったAIコーディング
 
 ### Docker Sandboxes の設定
+
+Windows ホストの PowerShell 7.4 以降で `orca-sbx` を使う。`make.ps1` が設定したプロファイルからエイリアスが読み込まれる。すでに開いているセッションで使う場合は、`. "$HOME\.dotfiles\.config\PowerShell\aliases.ps1"` を実行する。
+
+ホストの初回設定を行う。
+
 ```powershell
-sbx login
-sbx secret set openai --oauth
-gh auth login
-gh auth token | sbx secret set mcp:github:token
-sbx mcp add github `
-  --url https://api.githubcopilot.com/mcp/ `
-  --header 'Authorization: Bearer ${token}' `
-  --header 'X-MCP-Readonly: true' `
-  --header 'X-MCP-Toolsets: repos,pull_requests,issues'
+orca-sbx setup
+```
 
-sbx create --name "dotfiles" `
-  --skills off `
-  --static-mcp none `
-  --kit sbx/codex-mixin `
-  --kit sbx/git-ssh-sign `
-  shell .
-sbx mcp load github --sandbox dotfiles
+作成と起動は対象のワークスペースで実行する。
 
-sbx setup ssh
+```powershell
+orca-sbx create
+orca-sbx run
+```
 
-sbx run --name dotfiles
+`-Name` を省略すると、`-Workspace` で指定したディレクトリの名前をサンドボックス名に使う。`-Workspace` も省略すると現在のディレクトリを使う。`create` はそのディレクトリをマウントする。別のディレクトリから操作する場合は、同じ `-Workspace` かサンドボックス名を `-Name` で指定する。
+
+```powershell
+orca-sbx create -Workspace 'C:\src\my-project'
+orca-sbx run -Workspace 'C:\src\my-project'
+```
+
+作成後に GitHub MCP の追加だけ失敗した場合は、`orca-sbx load-mcp` で再試行できる。
+
+サンドボックスを作り直すときは、`remove` で削除してから `create` を実行する。削除時に `sbx` の確認が表示される。サンドボックス内にだけ保存したファイルで必要なものは、削除前に退避しておく。
+
+```powershell
+orca-sbx remove
+orca-sbx create
+orca-sbx run
 ```
 
 ### Orca の設定
-設定 の SSH ホストに追加する
-ラベル: dotfiles
-ホスト: dotfiles.sbx
-ユーザー名: _default_user_
-ポート: 22
+
+設定の SSH ホストに追加する。ホストには `<サンドボックス名>.sbx` を使う。以下はサンドボックス名が `dotfiles` の場合。
+
+- ラベル `dotfiles`
+- ホスト `dotfiles.sbx`
+- ユーザー名 `_default_user_`
+- ポート `22`
 
 一般の コマンドラインからCLIを使えるようにしておく。
 SSHの設定が削除できない現象が起きたら、CLIで設定を削除する

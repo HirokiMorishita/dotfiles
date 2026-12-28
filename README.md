@@ -79,7 +79,11 @@ orca-sbx create -Workspace 'C:\src\my-project'
 orca-sbx run -Workspace 'C:\src\my-project'
 ```
 
-作成後に GitHub MCP の追加だけ失敗した場合は、`orca-sbx load-mcp` で再試行できる。
+GitHub MCP の追加や認証に失敗した場合は、`orca-sbx load-mcp` で再試行できる。`gh auth token` の値で GitHub MCP 用のシークレットを上書きし、Docker に再ログインしてから `sbx` デーモンを再起動する。`sbx logout` で実行中のローカルサンドボックスが停止するため、指定したサンドボックスをバックグラウンドで起動して GitHub MCP を読み込む。
+
+```powershell
+orca-sbx load-mcp -Name dotfiles
+```
 
 サンドボックスを作り直すときは、`remove` で削除してから `create` を実行する。削除時に `sbx` の確認が表示される。サンドボックス内にだけ保存したファイルで必要なものは、削除前に退避しておく。
 

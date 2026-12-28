@@ -29,6 +29,16 @@ if ($inferNameFromWorkspace) {
 
 $sbx = (Get-Command sbx -CommandType Application -TotalCount 1).Source
 
+function Get-GitHubToken {
+  param([string]$Gh)
+
+  $token = & $Gh auth token --hostname github.com
+  if ([string]::IsNullOrWhiteSpace($token)) {
+    throw 'gh auth token did not return a GitHub token.'
+  }
+  return $token
+}
+
 switch ($Action) {
   'setup' {
     $gh = (Get-Command gh -CommandType Application -TotalCount 1).Source
@@ -36,13 +46,10 @@ switch ($Action) {
     & $sbx secret set openai --oauth
 
     try {
-      $githubToken = & $gh auth token --hostname github.com 2>$null
+      $githubToken = Get-GitHubToken $gh 2>$null
     } catch [System.Management.Automation.NativeCommandExitException] {
       & $gh auth login --hostname github.com
-      $githubToken = & $gh auth token --hostname github.com
-    }
-    if ([string]::IsNullOrWhiteSpace($githubToken)) {
-      throw 'gh auth token did not return a GitHub token.'
+      $githubToken = Get-GitHubToken $gh
     }
     $githubToken | & $sbx secret set mcp:github:token
 
@@ -67,6 +74,14 @@ switch ($Action) {
     & $sbx mcp load github --sandbox $Name
   }
   'load-mcp' {
+    $gh = (Get-Command gh -CommandType Application -TotalCount 1).Source
+    $githubToken = Get-GitHubToken $gh
+    & $sbx inspect $Name | Out-Null
+    $githubToken | & $sbx secret set mcp:github:token --force
+    & $sbx logout
+    & $sbx login
+    & $sbx daemon restart
+    & $sbx run --name $Name --detach
     & $sbx mcp load github --sandbox $Name
   }
   'run' {
